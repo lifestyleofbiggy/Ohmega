@@ -3,138 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>OHMEGA PAINT | Luxury Finishing & Industrial Coatings</title>
+  <title>OHMEGA PAINT | Premium Industrial & Marine Coatings</title>
   
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  
-  <!-- Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  
-  <!-- Tailwind CSS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   
   <style>
-    /* Custom Styles */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background-color: #0A0A0A; font-family: 'Inter', sans-serif; overflow-x: hidden; }
     
-    html {
-      scroll-behavior: smooth;
-    }
-    
-    body {
-      background-color: #0A0A0A;
-      overflow-x: hidden;
-      font-family: 'Inter', sans-serif;
-    }
-    
-    /* Custom Colors */
     .bg-matte-black { background-color: #0A0A0A; }
     .bg-deep-charcoal { background-color: #111315; }
-    .text-gold-accent { color: #C9A03D; }
-    .border-gold-accent { border-color: #C9A03D; }
-    .bg-gold-accent { background-color: #C9A03D; }
-    .hover\:bg-gold-light:hover { background-color: #D4AF37; }
+    .text-gold { color: #D4AF37; }
+    .border-gold { border-color: #D4AF37; }
+    .bg-gold { background-color: #D4AF37; }
     
-    /* Premium Glassmorphism */
     .glass-card {
-      background: rgba(17, 19, 21, 0.65);
+      background: rgba(17, 19, 21, 0.75);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(201, 160, 61, 0.2);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(212, 175, 55, 0.25);
     }
     
-    /* Premium Hover Effects */
-    .service-card {
-      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-    }
-    .service-card:hover {
-      border-color: #C9A03D;
-      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(201, 160, 61, 0.3);
-      transform: translateY(-8px);
+    .glass-card-dark {
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(212, 175, 55, 0.15);
     }
     
-    .project-card {
-      transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-    }
-    .project-card:hover img {
-      transform: scale(1.08);
-    }
-    
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #0A0A0A; }
-    ::-webkit-scrollbar-thumb { background: #C9A03D; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 10px; }
     
-    /* Loading Spinner */
-    @keyframes spin-gold {
-      0% { transform: rotate(0deg); border-color: #C9A03D transparent #C9A03D transparent; }
-      50% { transform: rotate(180deg); border-color: #E4C580 transparent #E4C580 transparent; }
-      100% { transform: rotate(360deg); border-color: #C9A03D transparent #C9A03D transparent; }
-    }
-    .loader {
-      border: 3px solid rgba(201, 160, 61, 0.2);
-      border-radius: 50%;
-      border-top: 3px solid #C9A03D;
-      width: 60px;
-      height: 60px;
-      animation: spin-gold 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
     }
     
-    /* Fade Up Animation */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(2deg); }
     }
-    .fade-up {
-      animation: fadeUp 0.8s ease-out forwards;
-    }
+    .float-slow { animation: floatSlow 6s ease-in-out infinite; }
     
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 5px rgba(212, 175, 55, 0.3); }
+      50% { box-shadow: 0 0 30px rgba(212, 175, 55, 0.6); }
     }
-    .fade-in {
-      animation: fadeIn 0.6s ease-out forwards;
-    }
+    .glow-pulse { animation: glowPulse 3s ease-in-out infinite; }
     
-    /* Hero Parallax */
-    .hero-section {
-      background-attachment: fixed;
-      background-size: cover;
-      background-position: center;
-    }
-    
-    @media (max-width: 768px) {
-      .hero-section {
-        background-attachment: scroll;
-      }
-    }
-    
-    /* Counter Number Styling */
-    .counter-number {
-      font-feature-settings: "tnum";
-      font-variant-numeric: tabular-nums;
-    }
-    
-    /* Navbar Transition */
-    .navbar-scrolled {
-      background: rgba(10, 10, 10, 0.95);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(201, 160, 61, 0.2);
-      padding: 0.75rem 0;
-    }
-    
-    .navbar-default {
-      background: transparent;
-      padding: 1.5rem 0;
-    }
-    
-    /* Smooth Reveal Sections */
     .reveal {
       opacity: 0;
       transform: translateY(30px);
@@ -144,330 +62,597 @@
       opacity: 1;
       transform: translateY(0);
     }
+    
+    .navbar-scrolled {
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 0.75rem 0;
+    }
+    .navbar-default {
+      background: transparent;
+      padding: 1.5rem 0;
+    }
+    
+    .service-card, .product-card, .achievement-card {
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    .service-card:hover, .product-card:hover, .achievement-card:hover {
+      transform: translateY(-10px);
+      border-color: #D4AF37;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(212, 175, 55, 0.3);
+    }
+    
+    .project-card:hover img {
+      transform: scale(1.08);
+    }
+    .project-card img {
+      transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    
+    .ceo-image-container {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+    }
+    
+    .gold-border-glow {
+      position: relative;
+    }
+    .gold-border-glow::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(90deg, #D4AF37, #FFD700, #D4AF37);
+      border-radius: inherit;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .gold-border-glow:hover::after {
+      opacity: 1;
+    }
+    
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0A0A0A;
+      transition: opacity 0.5s;
+    }
+    
+    .paint-wave {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #D4AF37, #FFD700, #B8860B);
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(0.9); opacity: 0.5; box-shadow: 0 0 0 0 rgba(212,175,55,0.4); }
+      50% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 0 20px rgba(212,175,55,0); }
+    }
+    
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(212, 175, 55, 0.1);
+      border-radius: 12px;
+    }
   </style>
 </head>
 <body>
 
-<!-- PRELOADER -->
-<div id="preloader" class="fixed inset-0 z-[100] flex items-center justify-center bg-matte-black transition-all duration-500">
+<div id="loader" class="loader">
   <div class="text-center">
-    <div class="loader mx-auto mb-8"></div>
-    <div class="w-64 h-[2px] bg-gray-800 rounded-full overflow-hidden mx-auto">
-      <div id="progress-bar" class="h-full bg-gold-accent" style="width: 0%"></div>
+    <div class="paint-wave mx-auto mb-6"></div>
+    <div class="w-48 h-[2px] bg-gray-800 rounded-full overflow-hidden mx-auto">
+      <div class="h-full bg-gold" style="width: 0%; animation: shimmer 1.5s linear infinite;"></div>
     </div>
-    <p class="text-gold-accent mt-4 text-sm tracking-widest uppercase font-semibold">Loading Experience</p>
-    <p id="progress-text" class="text-gray-400 text-xs mt-2">0%</p>
+    <p class="text-gold mt-4 text-sm tracking-widest uppercase font-semibold">OHMEGA PAINT</p>
+    <p class="text-gray-500 text-xs mt-2">Premium Coating Solutions</p>
   </div>
 </div>
 
-<!-- MAIN CONTENT (Hidden until preloader finishes) -->
 <div id="main-content" style="display: none;">
 
 <!-- NAVBAR -->
 <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 navbar-default">
   <div class="container mx-auto px-6 lg:px-12 flex justify-between items-center">
-    <div class="flex items-center gap-2 cursor-pointer group" onclick="scrollToSection('home')">
-      <div class="w-7 h-7 bg-gold-accent rounded-sm rotate-45 group-hover:rotate-90 transition-transform duration-500"></div>
-      <span class="font-display text-xl tracking-wider font-bold text-white">OHMEGA<span class="text-gold-accent">PAINT</span></span>
+    <div onclick="navigateTo('home')" class="flex items-center gap-2 cursor-pointer group">
+      <div class="w-8 h-8 bg-gold rounded-sm rotate-45 group-hover:rotate-90 transition-all duration-500"></div>
+      <span class="font-display text-xl tracking-wider font-bold text-white">OHMEGA<span class="text-gold">PAINT</span></span>
     </div>
     
-    <div class="hidden md:flex space-x-10">
-      <button onclick="scrollToSection('home')" class="text-sm font-medium uppercase tracking-wide text-gray-200 hover:text-gold-accent transition-colors duration-300 relative group">Home<span class="absolute -bottom-1 left-0 w-0 h-px bg-gold-accent group-hover:w-full transition-all duration-300"></span></button>
-      <button onclick="scrollToSection('about')" class="text-sm font-medium uppercase tracking-wide text-gray-200 hover:text-gold-accent transition-colors duration-300 relative group">About<span class="absolute -bottom-1 left-0 w-0 h-px bg-gold-accent group-hover:w-full transition-all duration-300"></span></button>
-      <button onclick="scrollToSection('services')" class="text-sm font-medium uppercase tracking-wide text-gray-200 hover:text-gold-accent transition-colors duration-300 relative group">Services<span class="absolute -bottom-1 left-0 w-0 h-px bg-gold-accent group-hover:w-full transition-all duration-300"></span></button>
-      <button onclick="scrollToSection('projects')" class="text-sm font-medium uppercase tracking-wide text-gray-200 hover:text-gold-accent transition-colors duration-300 relative group">Projects<span class="absolute -bottom-1 left-0 w-0 h-px bg-gold-accent group-hover:w-full transition-all duration-300"></span></button>
-      <button onclick="scrollToSection('testimonials')" class="text-sm font-medium uppercase tracking-wide text-gray-200 hover:text-gold-accent transition-colors duration-300 relative group">Testimonials<span class="absolute -bottom-1 left-0 w-0 h-px bg-gold-accent group-hover:w-full transition-all duration-300"></span></button>
-      <button onclick="scrollToSection('contact')" class="text-sm font-medium uppercase tracking-wide text-gray-200 hover:text-gold-accent transition-colors duration-300 relative group">Contact<span class="absolute -bottom-1 left-0 w-0 h-px bg-gold-accent group-hover:w-full transition-all duration-300"></span></button>
+    <div class="hidden md:flex space-x-8">
+      <button data-page="home" onclick="navigateTo('home')" class="nav-link text-gold text-sm font-medium uppercase tracking-wide transition">Home</button>
+      <button data-page="about" onclick="navigateTo('about')" class="nav-link text-gray-300 text-sm font-medium uppercase tracking-wide hover:text-gold transition">About</button>
+      <button data-page="products" onclick="navigateTo('products')" class="nav-link text-gray-300 text-sm font-medium uppercase tracking-wide hover:text-gold transition">Products</button>
+      <button data-page="projects" onclick="navigateTo('projects')" class="nav-link text-gray-300 text-sm font-medium uppercase tracking-wide hover:text-gold transition">Projects</button>
+      <button data-page="services" onclick="navigateTo('services')" class="nav-link text-gray-300 text-sm font-medium uppercase tracking-wide hover:text-gold transition">Services</button>
+      <button data-page="contact" onclick="navigateTo('contact')" class="nav-link text-gray-300 text-sm font-medium uppercase tracking-wide hover:text-gold transition">Contact</button>
     </div>
     
-    <button onclick="scrollToSection('contact')" class="hidden md:flex bg-transparent border border-gold-accent px-6 py-2.5 text-gold-accent text-sm font-semibold tracking-wide hover:bg-gold-accent hover:text-black transition-all duration-300 rounded-sm">
+    <button onclick="navigateTo('contact')" class="hidden md:flex bg-transparent border border-gold px-6 py-2.5 text-gold text-sm font-semibold tracking-wide hover:bg-gold hover:text-black transition-all rounded-sm">
       Request Quote
     </button>
     
-    <button id="mobile-menu-btn" class="md:hidden text-2xl text-gold-accent">
+    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden text-2xl text-gold">
       <i class="fas fa-bars"></i>
     </button>
   </div>
   
-  <!-- Mobile Menu -->
-  <div id="mobile-menu" class="hidden md:hidden bg-deep-charcoal/95 backdrop-blur-xl mt-4 py-6 border-t border-gold-accent/30">
+  <div id="mobile-menu" class="hidden md:hidden bg-deep-charcoal/95 backdrop-blur-xl mt-4 py-6 border-t border-gold/30">
     <div class="flex flex-col items-center gap-5">
-      <button onclick="scrollToSection('home')" class="text-white text-lg font-medium hover:text-gold-accent transition">Home</button>
-      <button onclick="scrollToSection('about')" class="text-white text-lg font-medium hover:text-gold-accent transition">About</button>
-      <button onclick="scrollToSection('services')" class="text-white text-lg font-medium hover:text-gold-accent transition">Services</button>
-      <button onclick="scrollToSection('projects')" class="text-white text-lg font-medium hover:text-gold-accent transition">Projects</button>
-      <button onclick="scrollToSection('testimonials')" class="text-white text-lg font-medium hover:text-gold-accent transition">Testimonials</button>
-      <button onclick="scrollToSection('contact')" class="text-white text-lg font-medium hover:text-gold-accent transition">Contact</button>
-      <button onclick="scrollToSection('contact')" class="border border-gold-accent px-8 py-2 text-gold-accent mt-2">Get Quote</button>
+      <button onclick="navigateTo('home')" class="text-white text-lg font-medium hover:text-gold transition">Home</button>
+      <button onclick="navigateTo('about')" class="text-white text-lg font-medium hover:text-gold transition">About</button>
+      <button onclick="navigateTo('products')" class="text-white text-lg font-medium hover:text-gold transition">Products</button>
+      <button onclick="navigateTo('projects')" class="text-white text-lg font-medium hover:text-gold transition">Projects</button>
+      <button onclick="navigateTo('services')" class="text-white text-lg font-medium hover:text-gold transition">Services</button>
+      <button onclick="navigateTo('contact')" class="text-white text-lg font-medium hover:text-gold transition">Contact</button>
+      <button onclick="navigateTo('contact')" class="border border-gold px-8 py-2 text-gold mt-2">Get Quote</button>
     </div>
   </div>
 </nav>
 
-<!-- HERO SECTION -->
-<section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
-  <div class="absolute inset-0 hero-section" style="background-image: url('https://images.unsplash.com/photo-1589939705384-5185137a7f0f?q=80&w=2070&auto=format'); background-size: cover; background-position: center;">
+<!-- HOME PAGE -->
+<div id="home-page" class="page">
+  <section class="relative min-h-screen flex items-center overflow-hidden">
+    <div id="three-canvas" class="absolute inset-0" style="z-index: 0;"></div>
     <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/40"></div>
-  </div>
-  
-  <div class="container mx-auto px-6 lg:px-12 relative z-10">
-    <div class="max-w-4xl mx-auto md:mx-0 text-center md:text-left fade-up">
-      <span class="inline-block text-gold-accent text-sm tracking-[0.3em] uppercase mb-4 font-semibold border-l-2 border-gold-accent pl-4">Since 2011 — Masters of Finish</span>
-      <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-tight tracking-tight text-white">
-        Luxury Finishing.<br />
-        <span class="text-gold-accent">Premium Craftsmanship.</span>
-      </h1>
-      <p class="text-gray-200 text-lg md:text-xl mt-6 max-w-2xl leading-relaxed">Transforming residential, commercial, and industrial spaces with precision, innovation, and timeless elegance.</p>
-      
-      <div class="flex flex-wrap gap-5 mt-10 justify-center md:justify-start">
-        <button onclick="scrollToSection('contact')" class="bg-gold-accent text-black px-10 py-4 font-bold text-sm uppercase tracking-wider rounded-sm hover:bg-gold-light transition-all shadow-xl">
-          Get a Free Quote
-        </button>
-        <button onclick="scrollToSection('projects')" class="border-2 border-white/60 text-white px-10 py-4 font-bold text-sm uppercase tracking-wider rounded-sm hover:border-gold-accent hover:text-gold-accent transition-all backdrop-blur-sm">
-          View Projects
-        </button>
+    <div class="container mx-auto px-6 lg:px-12 relative z-10">
+      <div class="max-w-3xl reveal">
+        <span class="inline-block text-gold text-sm tracking-[0.3em] uppercase mb-4 border-l-2 border-gold pl-4">Since 2011 — Premium Coating Manufacturer</span>
+        <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-tight">Engineering <span class="text-gold">Premium</span> Coating Solutions</h1>
+        <p class="text-gray-200 text-lg md:text-xl mt-6">Advanced marine coatings, industrial paints, and specialty architectural finishes for Africa's most demanding environments.</p>
+        <div class="flex flex-wrap gap-5 mt-10">
+          <button onclick="navigateTo('products')" class="bg-gold text-black px-8 py-4 font-bold text-sm uppercase tracking-wider rounded-sm hover:bg-yellow-500 transition-all">Explore Products</button>
+          <button onclick="navigateTo('contact')" class="border-2 border-white/60 text-white px-8 py-4 font-bold text-sm uppercase tracking-wider rounded-sm hover:border-gold hover:text-gold transition-all">Get Quote</button>
+        </div>
       </div>
     </div>
-    
-    <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 hidden md:block animate-bounce">
-      <i class="fas fa-chevron-down text-gold-accent text-2xl opacity-60"></i>
+  </section>
+  
+  <section class="py-20 bg-deep-charcoal">
+    <div class="container mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div class="glass-card rounded-xl p-6 reveal"><div id="projects-counter" class="text-4xl md:text-5xl font-bold text-gold font-display">0</div><p class="text-gray-300 mt-2 uppercase text-sm">Projects Completed</p></div>
+        <div class="glass-card rounded-xl p-6 reveal"><div id="years-counter" class="text-4xl md:text-5xl font-bold text-gold font-display">0</div><p class="text-gray-300 mt-2 uppercase text-sm">Years Experience</p></div>
+        <div class="glass-card rounded-xl p-6 reveal"><div id="clients-counter" class="text-4xl md:text-5xl font-bold text-gold font-display">0</div><p class="text-gray-300 mt-2 uppercase text-sm">Happy Clients</p></div>
+        <div class="glass-card rounded-xl p-6 reveal"><div id="countries-counter" class="text-4xl md:text-5xl font-bold text-gold font-display">0</div><p class="text-gray-300 mt-2 uppercase text-sm">Countries Served</p></div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+  
+  <section class="py-24 bg-matte-black">
+    <div class="container mx-auto px-6 lg:px-12">
+      <div class="text-center mb-12 reveal">
+        <span class="text-gold uppercase tracking-[0.2em] text-sm">Premium Range</span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold mt-2">Advanced <span class="text-gold">Coating Systems</span></h2>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="glass-card rounded-xl overflow-hidden product-card cursor-pointer reveal" onclick="navigateTo('products')"><div class="h-48 overflow-hidden"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=400&auto=format" class="w-full h-full object-cover transition-transform duration-500"/></div><div class="p-6"><h3 class="text-xl font-bold text-white">Marine Coatings</h3><p class="text-gray-400 text-sm mt-2">Anti-corrosion solutions for tank farms</p></div></div>
+        <div class="glass-card rounded-xl overflow-hidden product-card cursor-pointer reveal" onclick="navigateTo('products')"><div class="h-48 overflow-hidden"><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?q=80&w=400&auto=format" class="w-full h-full object-cover transition-transform duration-500"/></div><div class="p-6"><h3 class="text-xl font-bold text-white">Industrial Epoxy</h3><p class="text-gray-400 text-sm mt-2">Self-levelling floors for warehouses</p></div></div>
+        <div class="glass-card rounded-xl overflow-hidden product-card cursor-pointer reveal" onclick="navigateTo('products')"><div class="h-48 overflow-hidden"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=400&auto=format" class="w-full h-full object-cover transition-transform duration-500"/></div><div class="p-6"><h3 class="text-xl font-bold text-white">Architectural Finishes</h3><p class="text-gray-400 text-sm mt-2">Luxury satin and silk paints</p></div></div>
+        <div class="glass-card rounded-xl overflow-hidden product-card cursor-pointer reveal" onclick="navigateTo('products')"><div class="h-48 overflow-hidden"><img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?q=80&w=400&auto=format" class="w-full h-full object-cover transition-transform duration-500"/></div><div class="p-6"><h3 class="text-xl font-bold text-white">Protective Coatings</h3><p class="text-gray-400 text-sm mt-2">Chemical resistant solutions</p></div></div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="py-24 relative overflow-hidden">
+    <div class="absolute inset-0" style="background-image: url('https://images.unsplash.com/photo-1503387762-592b58c9b73b?q=80&w=2071&auto=format'); background-size: cover; background-position: center; background-attachment: fixed;">
+      <div class="absolute inset-0 bg-gradient-to-r from-black/90 to-black/70"></div>
+    </div>
+    <div class="container mx-auto px-6 relative z-10 text-center reveal">
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-white">Ready to Elevate Your Project?</h2>
+      <p class="text-gray-200 text-xl mt-4">Contact our experts for premium coating solutions.</p>
+      <button onclick="navigateTo('contact')" class="inline-block mt-8 bg-gold text-black px-10 py-4 font-bold uppercase tracking-wider rounded-sm hover:bg-yellow-500 transition-all">Request Consultation</button>
+    </div>
+  </section>
+</div>
 
-<!-- ABOUT SECTION -->
-<section id="about" class="py-28 bg-deep-charcoal relative">
-  <div class="container mx-auto px-6 lg:px-12">
-    <div class="grid md:grid-cols-2 gap-16 items-center">
-      <div class="reveal">
-        <span class="text-gold-accent text-sm tracking-[0.2em] uppercase">Our Legacy</span>
-        <h2 class="font-display text-4xl md:text-5xl font-bold mt-2 leading-tight">Where <span class="text-gold-accent">Craftsmanship</span> meets modern precision.</h2>
-        <div class="w-20 h-0.5 bg-gold-accent my-6"></div>
-        <p class="text-gray-300 text-lg leading-relaxed">OHMEGA PAINT ALLIED VENTURES stands at the forefront of premium painting, industrial coatings, and allied construction solutions. With over a decade of delivering excellence, we blend artisanal finesse with cutting-edge technology to elevate every surface we touch.</p>
+<!-- ABOUT PAGE WITH COMPLETE CEO DETAILS -->
+<div id="about-page" class="page hidden">
+  <section class="pt-32 pb-16 bg-gradient-to-r from-deep-charcoal to-matte-black text-center reveal">
+    <h1 class="font-display text-5xl md:text-6xl font-bold">About <span class="text-gold">OHMEGA PAINT</span></h1>
+    <p class="text-gray-300 text-lg mt-4 max-w-2xl mx-auto">Premium paint manufacturing and technical solutions provider in Sub-Saharan Africa</p>
+  </section>
+  
+  <section class="py-20 bg-deep-charcoal">
+    <div class="container mx-auto px-6 lg:px-12">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="reveal"><h2 class="font-display text-3xl md:text-4xl font-bold">Our <span class="text-gold">Legacy</span></h2><div class="w-20 h-0.5 bg-gold my-5"></div><p class="text-gray-300 leading-relaxed">OHMEGA PAINT ALLIED VENTURES is a premier manufacturer of high-performance marine coatings, protective coatings, industrial paints, and specialty architectural finishes. With over 15 years of technical excellence, we deliver cutting-edge solutions across Sub-Saharan Africa.</p></div>
+        <div class="glass-card p-8 rounded-2xl reveal"><h3 class="text-2xl font-bold text-white mb-4"><i class="fas fa-eye text-gold mr-2"></i>Our Vision</h3><p class="text-gray-300">To be the leading Paint Manufacturing and Technical solutions provider and partner of choice in Sub-Saharan Africa.</p><div class="mt-6"><h3 class="text-2xl font-bold text-white mb-4"><i class="fas fa-bullseye text-gold mr-2"></i>Our Mission</h3><p class="text-gray-300">To constantly provide cutting-edge paint and allied product related solutions to our customers at the most competitive price wherever and whenever they are needed.</p></div></div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- CEO SECTION WITH COMPLETE DETAILS AND IMAGE -->
+  <section class="py-20 bg-matte-black">
+    <div class="container mx-auto px-6 lg:px-12">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="order-2 md:order-1 reveal">
+          <span class="text-gold uppercase tracking-[0.2em] text-sm">Leadership</span>
+          <h2 class="font-display text-3xl md:text-4xl font-bold mt-2">Pastor <span class="text-gold">Kolawole Ayorinde</span></h2>
+          <div class="w-20 h-0.5 bg-gold my-5"></div>
+          <p class="text-gray-300 leading-relaxed"><span class="text-gold font-semibold">PROFILE:</span> Our MD and Founder, Pastor Kolawole Ayorinde, a renowned chemist, has over 15 years of high-level hands-on experience in the technical formulation, development and production of High performance coatings for Tank lining, various Industrial facilities, including On-Shore and Off-Shore equipment in the Oil and Gas industry.</p>
+          <p class="text-gray-300 mt-4">Pastor Ayorinde started his career as a Trainee Chemist with West African Battery in 1992, after which he worked in the Production and Development Department of APEX Paints from 2003 to 2005. Prior to these, he was a Chemistry teacher with Government Technical College, Buruku, Plateau State where he observed his NYSC.</p>
+          <p class="text-gray-300 mt-4">From 2006 to 2016, Pastor Ayorinde was at various times in DN MEYER PLC, a Sales Team Lead, the development Chemist and key negotiator for contracts. In addition, he is also very knowledgeable in the Development of Decorative, Industrial, Polyester (Coil Coatings) and Polyurethane Paints.</p>
+          <div class="mt-6 space-y-3">
+            <p class="text-gray-400"><i class="fas fa-graduation-cap text-gold w-6"></i> BSc Chemistry - Obafemi Awolowo University (formerly University of Ife)</p>
+            <p class="text-gray-400"><i class="fas fa-trophy text-gold w-6"></i> General Secretary - Nigerian Corrosion Association (NICA)</p>
+            <p class="text-gray-400"><i class="fas fa-flask text-gold w-6"></i> Member - Chemical Society of Nigeria</p>
+            <p class="text-gray-400"><i class="fas fa-certificate text-gold w-6"></i> Member - Institute of Chartered Chemists of Nigeria</p>
+            <p class="text-gray-400"><i class="fas fa-briefcase text-gold w-6"></i> Former Sales Team Lead & Development Chemist - DN MEYER PLC (2006-2016)</p>
+            <p class="text-gray-400"><i class="fas fa-heart text-gold w-6"></i> Happily married with children</p>
+          </div>
+        </div>
+        <div class="order-1 md:order-2 reveal">
+          <div class="relative rounded-2xl overflow-hidden border-2 border-gold/30 shadow-2xl ceo-image-container glow-pulse">
+            <div class="relative h-[550px] bg-gradient-to-br from-gold/5 to-transparent flex flex-col items-center justify-center p-6">
+              <!-- CEO Image with 3D floating effect -->
+<div class="relative float-slow">
+  <div class="w-56 h-56 rounded-full bg-gradient-to-br from-gold/30 to-gold/10 mx-auto mb-6 flex items-center justify-center border-4 border-gold shadow-2xl overflow-hidden">
+
+    <!-- CEO IMAGE -->
+    <img 
+      src="./Ohmega paint ceo.jpeg" 
+      alt="Pastor Kolawole Ayorinde - CEO of OHMEGA PAINT ALLIED VENTURES"
+      class="w-52 h-52 object-cover rounded-full scale-105 hover:scale-110 transition duration-700 ease-in-out"
+    />
+
+  </div>
+
+  <!-- Glow Effects -->
+  <div class="absolute -top-6 -right-6 w-24 h-24 bg-gold/20 rounded-full blur-xl animate-pulse"></div>
+  <div class="absolute -bottom-6 -left-6 w-24 h-24 bg-gold/20 rounded-full blur-xl animate-pulse"></div>
+</div>
+
+<div class="text-center mt-4">
+  <h3 class="text-gold text-2xl font-display font-bold">
+    Pastor Kolawole Ayorinde
+  </h3>
+
+  <p class="text-gray-400 mt-1">
+    MD/CEO, OHMEGA PAINT ALLIED VENTURES
+  </p>
+
+  <div class="mt-4 flex justify-center gap-2 flex-wrap">
+
+    <span class="px-3 py-1 bg-gold/10 rounded-full text-gold text-xs border border-gold/20">
+      Renowned Chemist
+    </span>
+
+    <span class="px-3 py-1 bg-gold/10 rounded-full text-gold text-xs border border-gold/20">
+      Corrosion Expert
+    </span>
+
+    <span class="px-3 py-1 bg-gold/10 rounded-full text-gold text-xs border border-gold/20">
+      15+ Years Experience
+    </span>
+
+    <span class="px-3 py-1 bg-gold/10 rounded-full text-gold text-xs border border-gold/20">
+      NICA General Secretary
+    </span>
+
+  </div>
+</div>
+
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none"></div>
+    </div>
+  </section>
+  
+  <!-- MAJOR ACHIEVEMENTS WITH LOGOS -->
+  <section class="py-20 bg-deep-charcoal">
+    <div class="container mx-auto px-6 lg:px-12">
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-center mb-12">Major <span class="text-gold">Project Achievements</span></h2>
+      <p class="text-center text-gray-400 mb-10">Some of his achievements over the years while heading the Technical Department of DN MEYER PLC</p>
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- U.S. Embassy -->
+        <div class="glass-card p-6 rounded-xl achievement-card reveal">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="logo-icon"><i class="fas fa-landmark text-gold text-2xl"></i></div>
+            <h3 class="text-xl font-bold text-white">UNITED STATE EMBASSY V/I</h3>
+          </div>
+          <p class="text-gray-300 text-sm">Pastor Ayorinde headed the team that negotiated the scope and range of the project specification of the embassy's gigantic building situated along the coastal area. He developed and oversaw the manufacturing of the high quality silicon base paint in brilliant white for the painting of the entire Embassy building. He also led the team that undertook the Epoxy floor coating of the Embassy's warehouse and the road marking of the Ambassador's residence.</p>
+        </div>
         
-        <div class="grid grid-cols-2 gap-6 mt-10">
-          <div class="flex items-start gap-3"><i class="fas fa-medal text-gold-accent text-2xl"></i><div><p class="font-bold text-white">Quality First</p><p class="text-gray-400 text-sm">Premium materials & standards</p></div></div>
-          <div class="flex items-start gap-3"><i class="fas fa-microchip text-gold-accent text-2xl"></i><div><p class="font-bold text-white">Innovation</p><p class="text-gray-400 text-sm">Modern equipment & eco-tech</p></div></div>
-          <div class="flex items-start gap-3"><i class="fas fa-handshake text-gold-accent text-2xl"></i><div><p class="font-bold text-white">Integrity</p><p class="text-gray-400 text-sm">Transparent & on-time delivery</p></div></div>
-          <div class="flex items-start gap-3"><i class="fas fa-ruler-combined text-gold-accent text-2xl"></i><div><p class="font-bold text-white">Precision</p><p class="text-gray-400 text-sm">Meticulous execution</p></div></div>
+        <!-- Coca-Cola -->
+        <div class="glass-card p-6 rounded-xl achievement-card reveal">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="logo-icon"><i class="fab fa-cuttlefish text-gold text-2xl"></i></div>
+            <h3 class="text-xl font-bold text-white">COCA-COLA (IKEJA PLANT & APAPA)</h3>
+          </div>
+          <p class="text-gray-300 text-sm">He was the team lead for the production of high quality paint for the marking of the company's industrial area in Ikeja and Apapa plants as well as epoxy floor coating of sections of the factory.</p>
+        </div>
+        
+        <!-- Unilever -->
+        <div class="glass-card p-6 rounded-xl achievement-card reveal">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="logo-icon"><i class="fas fa-hand-peace text-gold text-2xl"></i></div>
+            <h3 class="text-xl font-bold text-white">UNILEVER, AGBARA</h3>
+          </div>
+          <p class="text-gray-300 text-sm">He led the team that undertook the following multi-million Naira projects in the company:</p>
+          <ul class="text-gray-400 text-sm mt-2 list-disc list-inside">
+            <li>The turn-around painting with high performance coating of the AZO (Savoury) Agbara and Tea blending machine to mitigate against excessive corrosion as a result of continuous caking of salt and starch fume.</li>
+            <li>High performance coating of the NSD Building with specialized marine paint in order to stop and prevent further corrosion and acidic degradation of the facility.</li>
+            <li>Painting of the entire factory building and in addition, road markings, zebra crossing and pedestrian walk way.</li>
+          </ul>
+        </div>
+        
+        <!-- MRS Petroleum -->
+        <div class="glass-card p-6 rounded-xl achievement-card reveal">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="logo-icon"><i class="fas fa-oil-can text-gold text-2xl"></i></div>
+            <h3 class="text-xl font-bold text-white">MRS PETROLEUM</h3>
+          </div>
+          <p class="text-gray-300 text-sm">MRS management gave DN Meyer a paint specification to be used for the painting of their stations. Pastor Ayorinde led the team that formulated and developed these paints that passed the company's specification as a result of which over 5000 gallons and 600 drums were bought from DN Meyer and painted as required by the company's management.</p>
+        </div>
+        
+        <!-- CON-OIL -->
+        <div class="glass-card p-6 rounded-xl achievement-card reveal">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="logo-icon"><i class="fas fa-gas-pump text-gold text-2xl"></i></div>
+            <h3 class="text-xl font-bold text-white">CON-OIL STATION (APAPA)</h3>
+          </div>
+          <p class="text-gray-300 text-sm">Pastor Ayorinde also led the team of DN Meyer negotiators and bidding for the painting of station canopies and fuel pump and station's environment. The team won this project, commenced and delivered the project on time.</p>
+        </div>
+        
+        <!-- Nestle -->
+        <div class="glass-card p-6 rounded-xl achievement-card reveal">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="logo-icon"><i class="fas fa-utensils text-gold text-2xl"></i></div>
+            <h3 class="text-xl font-bold text-white">NESTLE NIGERIA PLC</h3>
+          </div>
+          <p class="text-gray-300 text-sm">Nestle Nigeria requested for solution to the mist problem they were encountering in their magi factory. Mr Ayorinde led the team of inspectors to the factory, developed a high water repellent paint to counter the problem and won DN Meyer multi-million Naira orders from the multi-national company.</p>
         </div>
       </div>
-      
-      <div class="glass-card p-8 rounded-2xl reveal">
-        <div class="grid grid-cols-2 gap-8 text-center">
-          <div><span id="projects-counter" class="text-4xl md:text-5xl font-bold text-gold-accent font-display">0</span><p class="text-gray-300 mt-2 text-sm uppercase tracking-wide">Projects Completed</p></div>
-          <div><span id="years-counter" class="text-4xl md:text-5xl font-bold text-gold-accent font-display">0</span><p class="text-gray-300 mt-2 text-sm uppercase tracking-wide">Experience</p></div>
-          <div><span id="clients-counter" class="text-4xl md:text-5xl font-bold text-gold-accent font-display">0</span><p class="text-gray-300 mt-2 text-sm uppercase tracking-wide">Happy Clients</p></div>
-          <div><span id="satisfaction-counter" class="text-4xl md:text-5xl font-bold text-gold-accent font-display">0</span><p class="text-gray-300 mt-2 text-sm uppercase tracking-wide">Satisfaction</p></div>
-        </div>
-        <div class="mt-8 pt-6 border-t border-gold-accent/20">
-          <p class="text-gold-accent italic text-center">"Precision isn't just a promise — it's our signature."</p>
-        </div>
-      </div>
     </div>
-  </div>
-</section>
-
-<!-- SERVICES SECTION -->
-<section id="services" class="py-28 bg-matte-black">
-  <div class="container mx-auto px-6 lg:px-12">
-    <div class="text-center mb-16 reveal">
-      <span class="text-gold-accent uppercase tracking-[0.2em] text-sm font-semibold">Core Offerings</span>
-      <h2 class="font-display text-4xl md:text-5xl font-bold mt-3">Premium <span class="text-gold-accent">Services</span></h2>
-      <div class="w-24 h-px bg-gold-accent/50 mx-auto mt-5"></div>
-    </div>
-    
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-      <div class="glass-card rounded-xl p-8 service-card cursor-pointer reveal"><i class="fas fa-home text-4xl text-gold-accent mb-6"></i><h3 class="text-2xl font-bold text-white">Residential Painting</h3><p class="text-gray-400 mt-3 leading-relaxed">Luxury interiors & bespoke wall finishes for discerning homeowners.</p><div class="mt-6 w-12 h-0.5 bg-gold-accent/40"></div></div>
-      <div class="glass-card rounded-xl p-8 service-card cursor-pointer reveal"><i class="fas fa-building text-4xl text-gold-accent mb-6"></i><h3 class="text-2xl font-bold text-white">Commercial Painting</h3><p class="text-gray-400 mt-3 leading-relaxed">Corporate campuses, retail spaces & high-traffic environments.</p><div class="mt-6 w-12 h-0.5 bg-gold-accent/40"></div></div>
-      <div class="glass-card rounded-xl p-8 service-card cursor-pointer reveal"><i class="fas fa-industry text-4xl text-gold-accent mb-6"></i><h3 class="text-2xl font-bold text-white">Industrial Coatings</h3><p class="text-gray-400 mt-3 leading-relaxed">Heavy-duty epoxy, fireproofing & protective linings.</p><div class="mt-6 w-12 h-0.5 bg-gold-accent/40"></div></div>
-      <div class="glass-card rounded-xl p-8 service-card cursor-pointer reveal"><i class="fas fa-palette text-4xl text-gold-accent mb-6"></i><h3 class="text-2xl font-bold text-white">Interior Finishing</h3><p class="text-gray-400 mt-3 leading-relaxed">Plastering, texture coating & decorative artistic finishes.</p><div class="mt-6 w-12 h-0.5 bg-gold-accent/40"></div></div>
-      <div class="glass-card rounded-xl p-8 service-card cursor-pointer reveal"><i class="fas fa-tree text-4xl text-gold-accent mb-6"></i><h3 class="text-2xl font-bold text-white">Exterior Painting</h3><p class="text-gray-400 mt-3 leading-relaxed">Weather-resistant premium facades & architectural coatings.</p><div class="mt-6 w-12 h-0.5 bg-gold-accent/40"></div></div>
-      <div class="glass-card rounded-xl p-8 service-card cursor-pointer reveal"><i class="fas fa-brush text-4xl text-gold-accent mb-6"></i><h3 class="text-2xl font-bold text-white">Surface Preparation</h3><p class="text-gray-400 mt-3 leading-relaxed">Sanding, priming, and flawless substrate preparation.</p><div class="mt-6 w-12 h-0.5 bg-gold-accent/40"></div></div>
-      <div class="glass-card rounded-xl p-8 service-card cursor-pointer reveal"><i class="fas fa-hard-hat text-4xl text-gold-accent mb-6"></i><h3 class="text-2xl font-bold text-white">Renovation & Allied</h3><p class="text-gray-400 mt-3 leading-relaxed">Complete refurbishment and allied construction solutions.</p><div class="mt-6 w-12 h-0.5 bg-gold-accent/40"></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECT SHOWCASE -->
-<section id="projects" class="py-28 bg-deep-charcoal">
-  <div class="container mx-auto px-6 lg:px-12">
-    <div class="text-center mb-14 reveal">
-      <span class="text-gold-accent uppercase tracking-[0.2em] text-sm">Portfolio</span>
-      <h2 class="font-display text-4xl md:text-5xl font-bold mt-2">Cinematic <span class="text-gold-accent">Projects</span></h2>
-    </div>
-    
-    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-      <div class="relative group rounded-xl overflow-hidden h-80 shadow-2xl project-card cursor-pointer reveal"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2070&auto=format" class="w-full h-full object-cover transition-transform duration-700" /><div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-80 group-hover:opacity-95 transition"></div><div class="absolute bottom-0 left-0 p-6"><p class="text-gold-accent text-xs uppercase tracking-wider font-semibold">Residential</p><h4 class="text-white text-xl font-bold mt-1">Penthouse Velvet Finish</h4></div></div>
-      <div class="relative group rounded-xl overflow-hidden h-80 shadow-2xl project-card cursor-pointer reveal"><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?q=80&w=2069&auto=format" class="w-full h-full object-cover transition-transform duration-700" /><div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-80 group-hover:opacity-95 transition"></div><div class="absolute bottom-0 left-0 p-6"><p class="text-gold-accent text-xs uppercase tracking-wider font-semibold">Commercial</p><h4 class="text-white text-xl font-bold mt-1">Corporate HQ Metallic Epoxy</h4></div></div>
-      <div class="relative group rounded-xl overflow-hidden h-80 shadow-2xl project-card cursor-pointer reveal"><img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?q=80&w=2070&auto=format" class="w-full h-full object-cover transition-transform duration-700" /><div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-80 group-hover:opacity-95 transition"></div><div class="absolute bottom-0 left-0 p-6"><p class="text-gold-accent text-xs uppercase tracking-wider font-semibold">Industrial</p><h4 class="text-white text-xl font-bold mt-1">Aerospace Coating Facility</h4></div></div>
-      <div class="relative group rounded-xl overflow-hidden h-80 shadow-2xl project-card cursor-pointer reveal"><img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=2070&auto=format" class="w-full h-full object-cover transition-transform duration-700" /><div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-80 group-hover:opacity-95 transition"></div><div class="absolute bottom-0 left-0 p-6"><p class="text-gold-accent text-xs uppercase tracking-wider font-semibold">Renovation</p><h4 class="text-white text-xl font-bold mt-1">Heritage Mansion Restoration</h4></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- WHY CHOOSE US -->
-<section class="py-28 bg-matte-black">
-  <div class="container mx-auto px-6 lg:px-12">
-    <div class="grid md:grid-cols-2 gap-14 items-center">
-      <div class="reveal">
-        <h2 class="font-display text-4xl md:text-5xl font-bold">Why <span class="text-gold-accent">Trust OHMEGA?</span></h2>
-        <div class="space-y-5 mt-8">
-          <div class="flex gap-4 items-start"><i class="fas fa-check-circle text-gold-accent text-xl mt-1"></i><span class="text-gray-200 text-lg">Premium Materials & German-grade coatings</span></div>
-          <div class="flex gap-4 items-start"><i class="fas fa-check-circle text-gold-accent text-xl mt-1"></i><span class="text-gray-200 text-lg">ISO-certified craftsmen & project managers</span></div>
-          <div class="flex gap-4 items-start"><i class="fas fa-check-circle text-gold-accent text-xl mt-1"></i><span class="text-gray-200 text-lg">State-of-the-art airless & electrostatic equipment</span></div>
-          <div class="flex gap-4 items-start"><i class="fas fa-check-circle text-gold-accent text-xl mt-1"></i><span class="text-gray-200 text-lg">Strict adherence to timelines & budgets</span></div>
-          <div class="flex gap-4 items-start"><i class="fas fa-check-circle text-gold-accent text-xl mt-1"></i><span class="text-gray-200 text-lg">Lifetime warranty on select finishes</span></div>
-        </div>
-      </div>
-      <div class="relative h-[400px] rounded-2xl overflow-hidden shadow-2xl border border-gold-accent/20 reveal"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=2070&auto=format" class="w-full h-full object-cover" /><div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- TESTIMONIALS -->
-<section id="testimonials" class="py-28 bg-deep-charcoal">
-  <div class="container mx-auto px-6 lg:px-12 text-center">
-    <div class="reveal">
-      <span class="text-gold-accent tracking-[0.2em] text-sm uppercase">Testimonials</span>
-      <h2 class="font-display text-4xl md:text-5xl font-bold mt-2">What Clients Say</h2>
-    </div>
-    
-    <div class="max-w-3xl mx-auto mt-16 relative">
-      <div class="glass-card p-10 rounded-2xl reveal">
-        <i class="fas fa-quote-left text-gold-accent text-4xl opacity-60 mb-6 block"></i>
-        <p id="testimonial-text" class="text-xl text-gray-200 italic leading-relaxed">"OHMEGA delivered flawless finishes for our flagship showroom. The attention to detail and gold-accented detailing was extraordinary. A true partner in luxury."</p>
-        <div class="mt-8">
-          <p id="testimonial-name" class="font-bold text-white text-lg">Victoria Chen</p>
-          <p id="testimonial-role" class="text-gold-accent text-sm uppercase tracking-wide">Principal, Chen Architecture</p>
-        </div>
-      </div>
-      
-      <div class="flex justify-center gap-3 mt-10">
-        <button id="prev-testimonial" class="w-10 h-10 rounded-full border border-gold-accent/40 text-gold-accent hover:bg-gold-accent hover:text-black transition"><i class="fas fa-chevron-left"></i></button>
-        <button id="next-testimonial" class="w-10 h-10 rounded-full border border-gold-accent/40 text-gold-accent hover:bg-gold-accent hover:text-black transition"><i class="fas fa-chevron-right"></i></button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA SECTION -->
-<section class="py-28 relative overflow-hidden">
-  <div class="absolute inset-0" style="background-image: url('https://images.unsplash.com/photo-1503387762-592b58c9b73b?q=80&w=2071&auto=format'); background-size: cover; background-position: center; background-attachment: fixed;">
-    <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/80"></div>
-  </div>
+  </section>
   
-  <div class="container mx-auto px-6 relative z-10 text-center">
-    <div class="reveal">
-      <h2 class="font-display text-4xl md:text-6xl font-bold text-white">Ready to Transform Your Space?</h2>
-      <p class="text-gray-200 text-xl mt-4 max-w-2xl mx-auto">Experience the pinnacle of luxury painting & industrial finishing.</p>
-      <button onclick="scrollToSection('contact')" class="mt-10 bg-gold-accent text-black px-12 py-4 text-sm uppercase font-bold tracking-wider rounded-sm hover:bg-gold-light transition-all shadow-2xl">
-        Schedule Consultation <i class="fas fa-arrow-right ml-2"></i>
-      </button>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT SECTION -->
-<section id="contact" class="py-28 bg-matte-black">
-  <div class="container mx-auto px-6 lg:px-12 grid md:grid-cols-2 gap-16">
-    <div class="reveal">
-      <h2 class="font-display text-4xl font-bold">Let's <span class="text-gold-accent">Collaborate</span></h2>
-      <div class="w-16 h-0.5 bg-gold-accent my-5"></div>
-      <div class="space-y-5 mt-6">
-        <div class="flex gap-4 items-center"><i class="fas fa-map-marker-alt text-gold-accent text-xl w-8"></i><span class="text-gray-300">450 Park Avenue, New York, NY 10022</span></div>
-        <div class="flex gap-4 items-center"><i class="fas fa-phone-alt text-gold-accent text-xl w-8"></i><span class="text-gray-300">+1 (212) 555 0970</span></div>
-        <div class="flex gap-4 items-center"><i class="fas fa-envelope text-gold-accent text-xl w-8"></i><span class="text-gray-300">studio@ohmegapaint.com</span></div>
+  <!-- Growth Philosophy -->
+  <section class="py-20 bg-matte-black">
+    <div class="container mx-auto px-6 lg:px-12">
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-center mb-12">Our Growth <span class="text-gold">Philosophy</span></h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass-card p-6 rounded-xl reveal"><i class="fas fa-handshake text-gold text-3xl mb-3"></i><p class="text-gray-300">We shall continue to grow our business with deep integrity and respect for our clients.</p></div>
+        <div class="glass-card p-6 rounded-xl reveal"><i class="fas fa-graduation-cap text-gold text-3xl mb-3"></i><p class="text-gray-300">We shall continue to attend meaningful seminars and workshops to acquire world-class knowledge that will enable us provide the most appropriate solution that are a best-fit for our clients at the right price.</p></div>
+        <div class="glass-card p-6 rounded-xl reveal"><i class="fas fa-users text-gold text-3xl mb-3"></i><p class="text-gray-300">We shall continue to provide the right environment for our staff which are our greatest assets to grow and excel through continuous retraining and development in our areas of enterprise.</p></div>
       </div>
-      <div class="flex gap-5 mt-8"><i class="fab fa-instagram text-2xl text-gray-400 hover:text-gold-accent transition cursor-pointer"></i><i class="fab fa-linkedin-in text-2xl text-gray-400 hover:text-gold-accent transition cursor-pointer"></i><i class="fab fa-behance text-2xl text-gray-400 hover:text-gold-accent transition cursor-pointer"></i><i class="fab fa-pinterest text-2xl text-gray-400 hover:text-gold-accent transition cursor-pointer"></i></div>
-      <div class="mt-8 p-4 bg-deep-charcoal rounded-xl border border-gold-accent/20"><p class="text-gray-400 text-sm"><i class="far fa-clock text-gold-accent mr-2"></i> Mon-Fri: 9am – 7pm | Sat: 10am – 3pm</p></div>
-      <div class="mt-6 h-52 w-full rounded-xl overflow-hidden border border-gold-accent/20"><iframe title="Office Location" class="w-full h-full" src="https://maps.google.com/maps?q=450%20Park%20Avenue%2C%20New%20York&t=&z=14&ie=UTF8&iwloc=&output=embed" style="filter: grayscale(0.4);"></iframe></div>
     </div>
-    
-    <div class="glass-card p-8 rounded-2xl reveal">
-      <h3 class="text-2xl font-bold mb-6">Send an Inquiry</h3>
-      <form id="contact-form" class="space-y-5">
-        <input type="text" placeholder="Full Name" class="w-full bg-black/50 border border-gray-700 p-4 rounded-lg focus:border-gold-accent outline-none transition text-white">
-        <input type="email" placeholder="Email Address" class="w-full bg-black/50 border border-gray-700 p-4 rounded-lg focus:border-gold-accent outline-none transition text-white">
-        <input type="tel" placeholder="Phone Number" class="w-full bg-black/50 border border-gray-700 p-4 rounded-lg focus:border-gold-accent outline-none transition text-white">
-        <textarea rows="4" placeholder="Tell us about your project..." class="w-full bg-black/50 border border-gray-700 p-4 rounded-lg focus:border-gold-accent outline-none transition text-white"></textarea>
-        <button type="submit" class="w-full bg-gold-accent text-black font-bold py-4 uppercase tracking-wider rounded-lg hover:bg-gold-light transition-all">Submit Request</button>
-      </form>
+  </section>
+</div>
+
+<!-- PRODUCTS PAGE -->
+<div id="products-page" class="page hidden">
+  <section class="pt-32 pb-16 bg-gradient-to-r from-deep-charcoal to-matte-black text-center reveal">
+    <h1 class="font-display text-5xl md:text-6xl font-bold">Premium <span class="text-gold">Products</span></h1>
+    <p class="text-gray-300 text-lg mt-4 max-w-2xl mx-auto">Engineered for excellence — from marine environments to architectural masterpieces.</p>
+  </section>
+  
+  <section class="py-20 bg-deep-charcoal">
+    <div class="container mx-auto px-6 lg:px-12">
+      <div class="text-center mb-12 reveal"><span class="text-gold uppercase tracking-[0.2em] text-sm">Industrial Series</span><h2 class="font-display text-4xl font-bold mt-2">Marine & <span class="text-gold">Protective Coatings</span></h2></div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="glass-card rounded-xl p-6 text-center product-card reveal"><div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gold/10 flex items-center justify-center"><i class="fas fa-ship text-gold text-2xl"></i></div><h3 class="text-lg font-bold text-white">Epoxy Primer</h3></div>
+        <div class="glass-card rounded-xl p-6 text-center product-card reveal"><div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gold/10 flex items-center justify-center"><i class="fas fa-ship text-gold text-2xl"></i></div><h3 class="text-lg font-bold text-white">Epoxy Finish</h3></div>
+        <div class="glass-card rounded-xl p-6 text-center product-card reveal"><div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gold/10 flex items-center justify-center"><i class="fas fa-layer-group text-gold text-2xl"></i></div><h3 class="text-lg font-bold text-white">Epoxy High Build Primer</h3></div>
+        <div class="glass-card rounded-xl p-6 text-center product-card reveal"><div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gold/10 flex items-center justify-center"><i class="fas fa-flask text-gold text-2xl"></i></div><h3 class="text-lg font-bold text-white">Polyurethane Finish</h3></div>
+        <div class="glass-card rounded-xl p-6 text-center product-card reveal"><div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gold/10 flex items-center justify-center"><i class="fas fa-oil-can text-gold text-2xl"></i></div><h3 class="text-lg font-bold text-white">Chlorinated Rubber Paint</h3></div>
+        <div class="glass-card rounded-xl p-6 text-center product-card reveal"><div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gold/10 flex items-center justify-center"><i class="fas fa-industry text-gold text-2xl"></i></div><h3 class="text-lg font-bold text-white">Self Leveling Epoxy</h3></div>
+        <div class="glass-card rounded-xl p-6 text-center product-card reveal"><div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gold/10 flex items-center justify-center"><i class="fas fa-road text-gold text-2xl"></i></div><h3 class="text-lg font-bold text-white">Road Marking Paint</h3></div>
+        <div class="glass-card rounded-xl p-6 text-center product-card reveal"><div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gold/10 flex items-center justify-center"><i class="fas fa-tint text-gold text-2xl"></i></div><h3 class="text-lg font-bold text-white">Polyester Roof Coating</h3></div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+  
+  <section class="py-20 bg-matte-black">
+    <div class="container mx-auto px-6 lg:px-12">
+      <div class="text-center mb-12 reveal"><span class="text-gold uppercase tracking-[0.2em] text-sm">Architectural Series</span><h2 class="font-display text-4xl font-bold mt-2">Water-Based <span class="text-gold">Specialty Coatings</span></h2></div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="glass-card rounded-xl p-6 flex items-center gap-4 product-card reveal"><i class="fas fa-palette text-gold text-3xl"></i><div><h3 class="text-lg font-bold text-white">Satin Finish Paint</h3><p class="text-gray-400 text-xs">Premium water-based satin for home décor</p></div></div>
+        <div class="glass-card rounded-xl p-6 flex items-center gap-4 product-card reveal"><i class="fas fa-palette text-gold text-3xl"></i><div><h3 class="text-lg font-bold text-white">Vinyl Silk Paint</h3><p class="text-gray-400 text-xs">Luxury silk finish for housing estates</p></div></div>
+        <div class="glass-card rounded-xl p-6 flex items-center gap-4 product-card reveal"><i class="fas fa-palette text-gold text-3xl"></i><div><h3 class="text-lg font-bold text-white">Eggshell Paint</h3><p class="text-gray-400 text-xs">Elegant low-sheen finish</p></div></div>
+        <div class="glass-card rounded-xl p-6 flex items-center gap-4 product-card reveal"><i class="fas fa-palette text-gold text-3xl"></i><div><h3 class="text-lg font-bold text-white">Velvet Matt Paint</h3><p class="text-gray-400 text-xs">Velvet smooth luxury finish</p></div></div>
+        <div class="glass-card rounded-xl p-6 flex items-center gap-4 product-card reveal"><i class="fas fa-cloud-sun text-gold text-3xl"></i><div><h3 class="text-lg font-bold text-white">Weather Shield Paint</h3><p class="text-gray-400 text-xs">Superior weather resistant polyester paint</p></div></div>
+        <div class="glass-card rounded-xl p-6 flex items-center gap-4 product-card reveal"><i class="fas fa-microchip text-gold text-3xl"></i><div><h3 class="text-lg font-bold text-white">Silicone Based Paint</h3><p class="text-gray-400 text-xs">High durability silicon base specialty paint</p></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PROJECTS PAGE -->
+<div id="projects-page" class="page hidden">
+  <section class="pt-32 pb-16 bg-gradient-to-r from-deep-charcoal to-matte-black text-center reveal">
+    <h1 class="font-display text-5xl md:text-6xl font-bold">Our <span class="text-gold">Projects</span></h1>
+    <p class="text-gray-300 text-lg mt-4">Delivering excellence across Africa's most demanding environments.</p>
+  </section>
+  
+  <section class="py-20 bg-matte-black">
+    <div class="container mx-auto px-6 lg:px-12">
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="glass-card rounded-xl overflow-hidden project-card reveal"><div class="h-56 overflow-hidden"><img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?q=80&w=500&auto=format" class="w-full h-full object-cover"/></div><div class="p-6"><h3 class="text-xl font-bold text-white">U.S. Embassy Lagos</h3><p class="text-gold text-sm">Silicon base paint & epoxy flooring</p><p class="text-gray-400 text-sm mt-2">Coastal area embassy project with high quality silicon base paint</p></div></div>
+        <div class="glass-card rounded-xl overflow-hidden project-card reveal"><div class="h-56 overflow-hidden"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=500&auto=format" class="w-full h-full object-cover"/></div><div class="p-6"><h3 class="text-xl font-bold text-white">Coca-Cola Plants</h3><p class="text-gold text-sm">Industrial marking & epoxy coating</p><p class="text-gray-400 text-sm mt-2">Ikeja and Apapa plant industrial area painting</p></div></div>
+        <div class="glass-card rounded-xl overflow-hidden project-card reveal"><div class="h-56 overflow-hidden"><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?q=80&w=500&auto=format" class="w-full h-full object-cover"/></div><div class="p-6"><h3 class="text-xl font-bold text-white">Unilever Agbara</h3><p class="text-gold text-sm">High-performance marine coating</p><p class="text-gray-400 text-sm mt-2">AZO facility turnaround painting and NSD Building coating</p></div></div>
+        <div class="glass-card rounded-xl overflow-hidden project-card reveal"><div class="h-56 overflow-hidden"><img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=500&auto=format" class="w-full h-full object-cover"/></div><div class="p-6"><h3 class="text-xl font-bold text-white">MRS Petroleum</h3><p class="text-gold text-sm">5,000+ gallons supplied</p><p class="text-gray-400 text-sm mt-2">Over 5000 gallons and 600 drums of premium paint</p></div></div>
+        <div class="glass-card rounded-xl overflow-hidden project-card reveal"><div class="h-56 overflow-hidden"><img src="https://images.unsplash.com/photo-1581092335871-4d0cf3b6cf8b?q=80&w=500&auto=format" class="w-full h-full object-cover"/></div><div class="p-6"><h3 class="text-xl font-bold text-white">Nestle Nigeria</h3><p class="text-gold text-sm">Water-repellent paint solution</p><p class="text-gray-400 text-sm mt-2">High water repellent paint for magi factory mist problem</p></div></div>
+        <div class="glass-card rounded-xl overflow-hidden project-card reveal"><div class="h-56 overflow-hidden"><img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?q=80&w=500&auto=format" class="w-full h-full object-cover"/></div><div class="p-6"><h3 class="text-xl font-bold text-white">CON-OIL Station</h3><p class="text-gold text-sm">Canopy & pump painting</p><p class="text-gray-400 text-sm mt-2">Station canopies, fuel pump and environment painting</p></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- SERVICES PAGE -->
+<div id="services-page" class="page hidden">
+  <section class="pt-32 pb-16 bg-gradient-to-r from-deep-charcoal to-matte-black text-center reveal">
+    <h1 class="font-display text-5xl md:text-6xl font-bold">Our <span class="text-gold">Services</span></h1>
+    <p class="text-gray-300 text-lg mt-4">Comprehensive coating solutions from consultation to completion.</p>
+  </section>
+  
+  <section class="py-20 bg-matte-black">
+    <div class="container mx-auto px-6 lg:px-12">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="glass-card rounded-xl p-8 text-center service-card reveal"><i class="fas fa-oil-can text-gold text-5xl mb-4"></i><h3 class="text-xl font-bold text-white">Marine Coating Applications</h3><p class="text-gray-400 text-sm mt-2">High-performance coatings for tank farms, oil & gas installations in coastal areas and shoreline</p></div>
+        <div class="glass-card rounded-xl p-8 text-center service-card reveal"><i class="fas fa-industry text-gold text-5xl mb-4"></i><h3 class="text-xl font-bold text-white">Industrial Coating Solutions</h3><p class="text-gray-400 text-sm mt-2">Self-levelling epoxy that withstands excessive chemical spillage with high chemical resistance for industrial floors</p></div>
+        <div class="glass-card rounded-xl p-8 text-center service-card reveal"><i class="fas fa-layer-group text-gold text-5xl mb-4"></i><h3 class="text-xl font-bold text-white">Self-Levelling Epoxy Flooring</h3><p class="text-gray-400 text-sm mt-2">Industrial floors, warehouses, car parks with high chemical resistance</p></div>
+        <div class="glass-card rounded-xl p-8 text-center service-card reveal"><i class="fas fa-road text-gold text-5xl mb-4"></i><h3 class="text-xl font-bold text-white">Road Marking Paint</h3><p class="text-gray-400 text-sm mt-2">High quality special paint for highways, industrial floors, equipment and automobiles</p></div>
+        <div class="glass-card rounded-xl p-8 text-center service-card reveal"><i class="fas fa-brush text-gold text-5xl mb-4"></i><h3 class="text-xl font-bold text-white">Surface Preparation</h3><p class="text-gray-400 text-sm mt-2">Sand blasting and professional surface treatment for optimal coating adhesion</p></div>
+        <div class="glass-card rounded-xl p-8 text-center service-card reveal"><i class="fas fa-chalkboard-user text-gold text-5xl mb-4"></i><h3 class="text-xl font-bold text-white">Technical Consultancy</h3><p class="text-gray-400 text-sm mt-2">Paint and safety related technical project consultancy, commissioning, management, operation and training</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="contact-page" class="page hidden">
+  <section class="pt-32 pb-16 bg-gradient-to-r from-deep-charcoal to-matte-black text-center reveal">
+    <h1 class="font-display text-5xl md:text-6xl font-bold">Get in <span class="text-gold">Touch</span></h1>
+    <p class="text-gray-300 text-lg mt-4">Let's discuss your next project.</p>
+  </section>
+  
+  <section class="py-20 bg-matte-black">
+    <div class="container mx-auto px-6 lg:px-12">
+      <div class="grid md:grid-cols-2 gap-12">
+        <div class="reveal">
+          <div class="glass-card p-8 rounded-2xl"><h3 class="text-2xl font-bold text-white mb-6">Contact Information</h3><div class="space-y-4"><div class="flex gap-3"><i class="fas fa-map-marker-alt text-gold text-xl w-6"></i><span class="text-gray-300">Wey 666 by 667 Navy Town, Commercial Complex, Satellite Town, Lagos</span></div><div class="flex gap-3"><i class="fas fa-map-pin text-gold text-xl w-6"></i><span class="text-gray-300">14, Oyewole Street, Off Old Ojo Road, Maza-Maza, Mile 2, Lagos</span></div><div class="flex gap-3"><i class="fas fa-phone-alt text-gold text-xl w-6"></i><span class="text-gray-300">08038215289 / 08093282637</span></div><div class="flex gap-3"><i class="fas fa-envelope text-gold text-xl w-6"></i><span class="text-gray-300">ohmegapaints@yahoo.com / Kolayoko@yahoo.com</span></div><div class="flex gap-3"><i class="fab fa-whatsapp text-gold text-xl w-6"></i><span class="text-gray-300">WhatsApp: 08038215289</span></div></div><div class="mt-8 p-4 bg-deep-charcoal rounded-xl"><p class="text-gray-300"><i class="far fa-clock text-gold mr-2"></i> Mon-Fri: 9am - 6pm | Sat: 10am - 3pm</p></div></div>
+        </div>
+        <div class="glass-card p-8 rounded-2xl reveal"><h3 class="text-2xl font-bold text-white mb-6">Send a Message</h3><form id="contact-form" class="space-y-4"><input type="text" placeholder="Full Name" class="w-full bg-black/50 border border-gray-700 p-3 rounded-lg focus:border-gold outline-none text-white" required><input type="email" placeholder="Email Address" class="w-full bg-black/50 border border-gray-700 p-3 rounded-lg focus:border-gold outline-none text-white" required><input type="tel" placeholder="Phone Number" class="w-full bg-black/50 border border-gray-700 p-3 rounded-lg focus:border-gold outline-none text-white"><textarea rows="4" placeholder="Tell us about your project..." class="w-full bg-black/50 border border-gray-700 p-3 rounded-lg focus:border-gold outline-none text-white"></textarea><button type="submit" class="w-full bg-gold text-black font-bold py-3 uppercase tracking-wider rounded-lg hover:bg-yellow-500 transition-all">Send Inquiry</button></form></div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="pb-20"><div class="container mx-auto px-6 lg:px-12"><div class="rounded-2xl overflow-hidden h-80 border border-gold/20"><iframe title="Office Location" class="w-full h-full" src="https://maps.google.com/maps?q=Navy+Town+Satellite+Town+Lagos+Nigeria&t=&z=13&ie=UTF8&iwloc=&output=embed" style="filter: grayscale(0.4)"></iframe></div></div></section>
+</div>
 
 <!-- FOOTER -->
-<footer class="border-t border-gold-accent/20 py-10 bg-matte-black">
-  <div class="container mx-auto px-6 text-center">
-    <p class="text-gray-400 text-sm">© 2025 OHMEGA PAINT ALLIED VENTURES — Luxury Finishing & Industrial Coatings. Elevated Craftsmanship.</p>
-    <p class="text-gray-500 text-xs mt-2">Precision • Integrity • Excellence</p>
+<footer class="border-t border-gold/20 py-12 bg-matte-black">
+  <div class="container mx-auto px-6 lg:px-12">
+    <div class="grid md:grid-cols-4 gap-8">
+      <div><span class="font-display text-xl font-bold text-white">OHMEGA<span class="text-gold">PAINT</span></span><p class="text-gray-400 text-sm mt-3">Premium industrial & marine coatings since 2011. Adding colours to life.</p></div>
+      <div><h4 class="text-white font-semibold mb-3">Quick Links</h4><div class="space-y-2"><button onclick="navigateTo('about')" class="block text-gray-400 text-sm hover:text-gold">About</button><button onclick="navigateTo('products')" class="block text-gray-400 text-sm hover:text-gold">Products</button><button onclick="navigateTo('services')" class="block text-gray-400 text-sm hover:text-gold">Services</button></div></div>
+      <div><h4 class="text-white font-semibold mb-3">Contact</h4><p class="text-gray-400 text-sm"><i class="fas fa-phone text-gold mr-2"></i>+234 8038215289</p><p class="text-gray-400 text-sm mt-2"><i class="fas fa-envelope text-gold mr-2"></i>ohmegapaints@yahoo.com</p></div>
+      <div><h4 class="text-white font-semibold mb-3">Follow Us</h4><div class="flex gap-4"><i class="fab fa-linkedin-in text-gray-400 text-xl hover:text-gold cursor-pointer"></i><i class="fab fa-instagram text-gray-400 text-xl hover:text-gold cursor-pointer"></i><i class="fab fa-facebook-f text-gray-400 text-xl hover:text-gold cursor-pointer"></i></div></div>
+    </div>
+    <div class="border-t border-gray-800 mt-8 pt-8 text-center"><p class="text-gray-500 text-sm">© 2025 OHMEGA PAINT ALLIED VENTURES. All rights reserved. Adding colours to life.</p></div>
   </div>
 </footer>
 
 </div>
 
 <script>
-  // ========== PRELOADER LOGIC ==========
-  let progress = 0;
-  const preloader = document.getElementById('preloader');
-  const mainContent = document.getElementById('main-content');
-  const progressBar = document.getElementById('progress-bar');
-  const progressText = document.getElementById('progress-text');
-  
-  const interval = setInterval(() => {
-    progress += Math.random() * 15 + 5;
-    if (progress >= 100) {
-      progress = 100;
-      clearInterval(interval);
+  // Preloader
+  setTimeout(() => {
+    const loader = document.getElementById('loader');
+    const mainContent = document.getElementById('main-content');
+    if (loader && mainContent) {
+      loader.style.opacity = '0';
       setTimeout(() => {
-        preloader.style.opacity = '0';
-        setTimeout(() => {
-          preloader.style.display = 'none';
-          mainContent.style.display = 'block';
-          // Trigger counter animations after content loads
-          startCounters();
-          startRevealObserver();
-        }, 500);
-      }, 300);
+        loader.style.display = 'none';
+        mainContent.style.display = 'block';
+        initRevealObserver();
+        initCounters();
+        initThreeJS();
+      }, 500);
     }
-    progressBar.style.width = progress + '%';
-    progressText.innerText = Math.floor(progress) + '%';
-  }, 120);
+  }, 2000);
   
-  // ========== SCROLL REVEAL OBSERVER ==========
-  function startRevealObserver() {
+  function initThreeJS() {
+    const container = document.getElementById('three-canvas');
+    if (!container) return;
+    
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0x000000, 0);
+    container.appendChild(renderer.domElement);
+    
+    const geometry = new THREE.TorusKnotGeometry(1.2, 0.35, 128, 16);
+    const material = new THREE.MeshStandardMaterial({ color: 0xD4AF37, metalness: 0.85, roughness: 0.25, emissive: 0x331100 });
+    const knot = new THREE.Mesh(geometry, material);
+    scene.add(knot);
+    
+    const particlesGeometry = new THREE.BufferGeometry();
+    const particlesCount = 1500;
+    const posArray = new Float32Array(particlesCount * 3);
+    for (let i = 0; i < particlesCount * 3; i += 3) {
+      posArray[i] = (Math.random() - 0.5) * 25;
+      posArray[i+1] = (Math.random() - 0.5) * 15;
+      posArray[i+2] = (Math.random() - 0.5) * 20 - 5;
+    }
+    particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+    const particlesMaterial = new THREE.PointsMaterial({ color: 0xD4AF37, size: 0.04, transparent: true, opacity: 0.4 });
+    const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+    scene.add(particlesMesh);
+    
+    const ambientLight = new THREE.AmbientLight(0x404040);
+    scene.add(ambientLight);
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+    directionalLight.position.set(5, 5, 5);
+    scene.add(directionalLight);
+    const backLight = new THREE.PointLight(0xD4AF37, 0.6);
+    backLight.position.set(-2, 2, -4);
+    scene.add(backLight);
+    const fillLight = new THREE.PointLight(0xffaa66, 0.3);
+    fillLight.position.set(3, 1, 2);
+    scene.add(fillLight);
+    
+    camera.position.z = 6;
+    
+    let time = 0;
+    function animate() {
+      requestAnimationFrame(animate);
+      time += 0.008;
+      knot.rotation.x = time;
+      knot.rotation.y = time * 0.7;
+      knot.rotation.z = time * 0.3;
+      particlesMesh.rotation.y = time * 0.05;
+      particlesMesh.rotation.x = time * 0.03;
+      renderer.render(scene, camera);
+    }
+    animate();
+    
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  }
+  
+  function initRevealObserver() {
     const reveals = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-        }
-      });
-    }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+    }, { threshold: 0.15 });
     reveals.forEach(reveal => observer.observe(reveal));
   }
   
-  // ========== COUNTER ANIMATIONS ==========
-  function startCounters() {
+  function initCounters() {
     const counters = [
       { id: 'projects-counter', target: 342, suffix: '+' },
-      { id: 'years-counter', target: 14, suffix: ' yrs' },
+      { id: 'years-counter', target: 15, suffix: '+' },
       { id: 'clients-counter', target: 268, suffix: '+' },
-      { id: 'satisfaction-counter', target: 100, suffix: '%' }
+      { id: 'countries-counter', target: 24, suffix: '' }
     ];
-    
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting && !entry.target.hasAttribute('data-animated')) {
+          entry.target.setAttribute('data-animated', 'true');
           const counter = counters.find(c => c.id === entry.target.id);
-          if (counter && !entry.target.hasAttribute('data-animated')) {
-            entry.target.setAttribute('data-animated', 'true');
+          if (counter) {
             let current = 0;
             const increment = counter.target / 60;
             const timer = setInterval(() => {
               current += increment;
               if (current >= counter.target) {
-                entry.target.innerText = counter.target + counter.suffix;
+                entry.target.innerText = Math.floor(counter.target) + counter.suffix;
                 clearInterval(timer);
               } else {
                 entry.target.innerText = Math.floor(current) + counter.suffix;
@@ -477,101 +662,64 @@
         }
       });
     }, { threshold: 0.5 });
-    
-    counters.forEach(counter => {
-      const element = document.getElementById(counter.id);
-      if (element) observer.observe(element);
+    counters.forEach(counter => { const el = document.getElementById(counter.id); if (el) observer.observe(el); });
+  }
+  
+  function navigateTo(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+    const targetPage = document.getElementById(page + '-page');
+    if (targetPage) targetPage.classList.remove('hidden');
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.classList.remove('text-gold');
+      link.classList.add('text-gray-300');
     });
-  }
-  
-  // ========== TESTIMONIAL SLIDER ==========
-  const testimonials = [
-    { name: "Victoria Chen", role: "Principal, Chen Architecture", text: "OHMEGA delivered flawless finishes for our flagship showroom. The attention to detail and gold-accented detailing was extraordinary. A true partner in luxury." },
-    { name: "Marcus DeLuca", role: "Facility Manager, Apex Industries", text: "Industrial coating durability exceeded expectations. Their team is punctual, clean, and extremely professional. Will hire again." },
-    { name: "Eleanor Whitfield", role: "Homeowner, Bel Air", text: "Luxury redefined. The interior finishing transformed our residence into a masterpiece. Every surface feels like art." }
-  ];
-  
-  let testimonialIndex = 0;
-  const testimonialText = document.getElementById('testimonial-text');
-  const testimonialName = document.getElementById('testimonial-name');
-  const testimonialRole = document.getElementById('testimonial-role');
-  
-  function updateTestimonial() {
-    testimonialText.style.opacity = '0';
-    testimonialName.style.opacity = '0';
-    testimonialRole.style.opacity = '0';
-    setTimeout(() => {
-      testimonialText.innerText = `"${testimonials[testimonialIndex].text}"`;
-      testimonialName.innerText = testimonials[testimonialIndex].name;
-      testimonialRole.innerText = testimonials[testimonialIndex].role;
-      testimonialText.style.opacity = '1';
-      testimonialName.style.opacity = '1';
-      testimonialRole.style.opacity = '1';
-    }, 200);
-  }
-  
-  document.getElementById('prev-testimonial')?.addEventListener('click', () => {
-    testimonialIndex = (testimonialIndex - 1 + testimonials.length) % testimonials.length;
-    updateTestimonial();
-  });
-  document.getElementById('next-testimonial')?.addEventListener('click', () => {
-    testimonialIndex = (testimonialIndex + 1) % testimonials.length;
-    updateTestimonial();
-  });
-  
-  setInterval(() => {
-    testimonialIndex = (testimonialIndex + 1) % testimonials.length;
-    updateTestimonial();
-  }, 5000);
-  
-  // ========== NAVBAR SCROLL EFFECT ==========
-  const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-      navbar.classList.add('navbar-scrolled');
-      navbar.classList.remove('navbar-default');
-    } else {
-      navbar.classList.add('navbar-default');
-      navbar.classList.remove('navbar-scrolled');
+    const activeLink = document.querySelector(`.nav-link[data-page="${page}"]`);
+    if (activeLink) {
+      activeLink.classList.add('text-gold');
+      activeLink.classList.remove('text-gray-300');
     }
-  });
+    window.scrollTo(0, 0);
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+      mobileMenu.classList.add('hidden');
+      document.getElementById('mobile-menu-btn').innerHTML = '<i class="fas fa-bars"></i>';
+    }
+  }
   
-  // ========== MOBILE MENU ==========
-  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-  const mobileMenu = document.getElementById('mobile-menu');
-  let menuOpen = false;
-  mobileMenuBtn?.addEventListener('click', () => {
-    menuOpen = !menuOpen;
-    mobileMenu.classList.toggle('hidden');
-    mobileMenuBtn.innerHTML = menuOpen ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
-  });
+  function toggleMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    const btn = document.getElementById('mobile-menu-btn');
+    if (menu.classList.contains('hidden')) {
+      menu.classList.remove('hidden');
+      btn.innerHTML = '<i class="fas fa-times"></i>';
+    } else {
+      menu.classList.add('hidden');
+      btn.innerHTML = '<i class="fas fa-bars"></i>';
+    }
+  }
   
-  // ========== SCROLL TO SECTION ==========
-  function scrollToSection(sectionId) {
-    const section = document.getElementById(sectionId);
-    if (section) {
-      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      if (menuOpen) {
-        mobileMenu.classList.add('hidden');
-        menuOpen = false;
-        mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+  window.addEventListener('scroll', () => {
+    const navbar = document.getElementById('navbar');
+    if (navbar) {
+      if (window.scrollY > 50) {
+        navbar.classList.add('navbar-scrolled');
+        navbar.classList.remove('navbar-default');
+      } else {
+        navbar.classList.add('navbar-default');
+        navbar.classList.remove('navbar-scrolled');
       }
     }
-  }
+  });
   
-  window.scrollToSection = scrollToSection;
-  
-  // ========== CONTACT FORM ==========
   document.getElementById('contact-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
     alert('Thank you for your inquiry! A representative will contact you within 24 hours.');
     e.target.reset();
   });
   
-  // Set initial opacity for testimonial elements
-  if (testimonialText) testimonialText.style.transition = 'opacity 0.2s';
-  if (testimonialName) testimonialName.style.transition = 'opacity 0.2s';
-  if (testimonialRole) testimonialRole.style.transition = 'opacity 0.2s';
+  window.navigateTo = navigateTo;
+  window.toggleMobileMenu = toggleMobileMenu;
 </script>
+
 </body>
 </html>
